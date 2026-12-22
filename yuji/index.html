@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>유지 관리</title>
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171513);--ink:light-dark(#1d1916,#f3eeea);--sub:light-dark(#655d57,#b5aca5);--line:light-dark(#ded8d3,#3d3733);--soft:light-dark(#f5f2ef,#24201d);--or:#e35205;--ort:light-dark(#b93f00,#ff9258);--red:light-dark(#b3261e,#ff8a80);--redb:light-dark(#fdecea,#43201d);--gr:light-dark(#19703a,#74d194);--grb:light-dark(#e6f3ea,#1c3625)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:22px;line-height:1.25}h3{font-size:17px}
+button,input{font:inherit;color:inherit}button{min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:700}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.pri{background:var(--or);border-color:var(--or);color:#fff;font-size:18px}
+.sub{color:var(--sub);font-size:14px}.nw{white-space:nowrap}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body data-role="">
+<style>
+header{background:var(--or);color:#fff;padding:18px max(4vw,16px)}
+header h1{font-size:32px;line-height:1.1}header p{font-size:18px;font-weight:700;margin-top:6px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px 0}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding:20px max(4vw,16px) 56px;max-width:1320px;margin:auto}
+@media(min-width:1000px){.tabs{display:none}main{display:grid;grid-template-columns:400px minmax(0,1fr);gap:40px;align-items:start}#fp,#mg{display:block!important}
+#fp{position:sticky;top:20px;border:10px solid #1d1916;border-radius:34px;height:min(800px,calc(100vh - 40px));overflow-y:auto;padding:18px 16px;background:var(--bg)}}
+@media(max-width:999px){body[data-v=mg] #fp,body:not([data-v=mg]) #mg{display:none}}
+</style>
+<header><div><h1>유지 관리</h1><p>시험 운영, 모두 가상 자료</p></div><button id="out">로그아웃</button></header>
+<style>
+body[data-role=""] main,body[data-role=""] .tabs,body[data-role=fp] .tabs,body[data-role=fp] #mg{display:none!important}body:not([data-role=""]) #gate{display:none}
+body[data-role=fp] #fp{display:block!important;margin:auto;width:100%;max-width:440px}body[data-role=fp] main{display:block}
+#gate{max-width:420px;margin:auto;padding:32px 16px}#gate form{display:grid;gap:12px;margin:18px 0}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}#out{background:none;border-color:#fff;color:#fff;flex:none}body[data-role=""] #out{display:none}
+#net{background:var(--redb);color:var(--red);font-weight:700;padding:10px 16px;text-align:center}
+</style>
+<div id="net" role="status" hidden>인터넷 연결이 끊겼습니다. 다시 연결되면 최신 기록을 불러옵니다.</div>
+<section id="gate"><h2>내 유지 관리</h2><p class="sub">비밀번호는 처음 한 번만 넣으면 됩니다.<br>다음부터 이 휴대폰에서는 바로 열립니다.</p>
+<form id="lf"><label for="pw"><b>개인 비밀번호</b></label><input id="pw" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password"><div id="err" role="alert"></div><button class="pri" id="lb">들어가기</button></form></section>
+<div class="tabs"><button id="tfp" aria-pressed="true">FP 휴대폰</button><button id="tmg" aria-pressed="false">지점장 화면</button></div>
+<main>
+<style>
+#login{padding-top:8px}#login form{display:grid;gap:12px;margin:18px 0}
+#pw{height:60px;border:2px solid var(--line);border-radius:8px;background:var(--bg);text-align:center;font-size:28px;letter-spacing:.35em;width:100%}
+#err{color:var(--red);font-weight:700;min-height:24px}
+.demo{background:var(--soft);border-radius:8px;padding:14px;display:grid;gap:6px}.demo div{display:flex;justify-content:space-between}
+.top{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:12px}
+.cnt{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--ink);margin-bottom:16px}
+.cnt div{padding:8px 4px;text-align:center}.cnt b{display:block;font-size:26px;line-height:1.2}
+.card{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card.late{border-color:var(--red);background:var(--redb)}.card.ok{border-color:var(--gr)}
+.nm{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.nm b{font-size:21px}
+.tag{font-size:14px;font-weight:700;white-space:nowrap}.red{color:var(--red)}.grn{color:var(--gr)}.org{color:var(--ort)}
+.k{display:flex;justify-content:space-between;gap:8px;font-size:15px;padding:3px 0}
+.b3,.b2{display:grid;gap:8px;margin-top:10px}.b3{grid-template-columns:repeat(3,1fr)}.b2{grid-template-columns:1fr 1fr}
+.b3 button,.b2 button,.ch button{padding:8px 4px}
+.on-p{background:var(--grb);border-color:var(--gr);color:var(--gr)}.on-h{background:var(--redb);border-color:var(--red);color:var(--red)}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ch button{padding-inline:12px;font-size:15px}
+.card details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}summary::after{content:'펼치기';font-size:14px;color:var(--ort);text-decoration:underline}details[open]>summary::after{content:'접기'}
+.card{background:var(--bg)}.cr{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:center;padding:9px 8px;margin:0 -8px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}.cr.one{display:block;cursor:default;border:0}.cr.sel{background:var(--soft);box-shadow:inset 0 0 0 2px var(--or)}
+.cr input{width:24px;height:24px;margin:0;accent-color:var(--or)}.cr .k{padding:0;font-size:16px}.k2{display:flex;flex-wrap:wrap;gap:0 10px;font-size:14px}.k2 .dy{margin:0}.k2 .dy b{font-size:16px}
+.act{background:inherit;padding:8px 14px 12px;border-top:1.5px solid var(--line);margin:6px -14px -14px;border-radius:0 0 11px 11px}.act.on{position:sticky;bottom:0;z-index:1;border-top-color:var(--or)}.sl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}.sl button{font-size:14px;padding:6px 10px}.act [aria-disabled]{opacity:.45}
+.et{display:grid;gap:8px;margin-top:10px;font-size:14px}.et input{height:48px;font-size:16px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;width:100%}.r .e{max-width:120px}.r .e .tag{white-space:normal}
+.b3 small{display:block;font-size:13px;font-weight:400;white-space:nowrap}.on-l{background:var(--soft);border-color:var(--ink)}.dy{font-size:14px;white-space:nowrap;margin-left:6px}.r .dy{margin-left:0}
+.lr{display:grid;grid-template-columns:1.4fr 1fr 70px;gap:6px;padding:4px 0;align-items:center;min-height:44px;font-size:15px;border-top:1px solid var(--line)}.lr button{padding:6px}
+#toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:#1d1916;color:#fff;border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;width:min(380px,calc(100vw - 32px));justify-content:space-between;z-index:9}
+#toast button{flex:none;white-space:nowrap;background:none;border-color:#fff;color:#fff}
+#fl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}#fl button{display:flex;justify-content:space-between}#ft button{border:0;padding:0;min-height:44px;background:none;text-decoration:underline;text-decoration-color:var(--or);text-underline-offset:4px}
+</style>
+<section id="fp" aria-label="FP 휴대폰 화면">
+<div id="login"><h2>FP 고르기</h2><p class="sub">이름을 누르면 그 FP가 보는 화면이 열립니다. 숫자는 확인할 고객 수입니다.</p><div id="fl"></div></div>
+<div id="app" hidden></div></section>
+<style>
+.mh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}
+.g{border-top:3px solid var(--ink);padding:14px 0 18px}.g .t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;align-items:baseline}
+.g .big{font-size:38px;font-weight:700;line-height:1.1}
+.bar{position:relative;height:26px;background:var(--soft);margin:10px 0 6px;border-radius:4px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:4px}.bar .mx{background:light-dark(#f8cdb4,#69361a)}.bar .ex{background:var(--or)}.bar .su{background:light-dark(#8f3200,#ffb48c)}
+.bar u{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink)}
+.lg{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px}.lg b{font-size:16px}
+#mg section{margin-top:34px}#mg section>h2{margin-bottom:4px}
+.r{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:4px 10px;align-items:center;border-bottom:1px solid var(--line);padding:11px 0}
+.r .p{font-size:22px;font-weight:700}.r .e{text-align:right}
+table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:14px;border-bottom:2px solid var(--ink)}
+.msg{white-space:pre-line;background:var(--soft);border-radius:8px;padding:14px;margin:10px 0}
+.scroll{overflow-x:auto}.scroll td,.scroll th{white-space:nowrap;text-align:right}
+.set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.set label{font-size:14px}.set input{width:100%;height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px}
+</style>
+<div id="mg">
+<div class="mh"><div><h2>지점 유지 현황</h2><p class="sub" id="stamp"></p></div><button id="ga">입금 확인 시험</button></div>
+<div id="gs"></div>
+<details><summary>기준 바꾸기</summary><div class="set"><label for="g0">해당 2~7회 목표<input id="g0" inputmode="decimal"></label><label for="g1">유예 2~13회 낙폭<input id="g1" inputmode="decimal"></label><label for="g2">유예 14~25회 낙폭<input id="g2" inputmode="decimal"></label></div></details>
+<section><h2>먼저 볼 계약</h2><p class="sub">미확인이거나 어려운 계약을 유지율 영향이 큰 순서로 보여줍니다.</p><div id="risk"></div></section>
+<section><h2>입금 예정 일정</h2><p class="sub">날짜가 지났는데 입금이 확인되지 않으면 FP 화면 맨 위로 다시 올라갑니다.</p><table><thead><tr><th>입금 방법</th><th>계약</th><th>월 보험료</th></tr></thead><tbody id="sc"></tbody></table></section>
+<section><h2>FP별 진행</h2><table><thead><tr><th>FP</th><th>고객</th><th>미확인</th><th>3일 이상<br>미터치</th><th>어려움</th></tr></thead><tbody id="ft"></tbody></table></section>
+<section><h2>톡방 안내 문구</h2><div class="msg" id="msg"></div><button id="cm">문구 복사</button></section>
+<section><h2>보고 엑셀에 들어갈 유지고</h2><p class="sub">FP가 입금 예정으로 표시한 계약까지 더한 값입니다. 단위는 천원입니다.</p><div class="scroll" id="xl"></div><p style="margin-top:12px"><button id="cx">노란 칸 값 복사</button></p></section>
+<p style="margin-top:36px"><button id="rs">가상 자료 처음으로</button></p>
+</div></main>
+<style>
+dialog{margin:auto auto 0;border:0;padding:18px 16px 16px;width:min(440px,100vw);max-width:none;border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}
+.wh{position:relative;display:grid;grid-template-columns:2.1fr 1fr .8fr .8fr;gap:4px;margin:14px 0;user-select:none;-webkit-user-select:none}
+.wh::before{content:"";position:absolute;inset:88px 0 auto;height:44px;background:var(--soft);border-block:2px solid var(--or);border-radius:8px}
+.wc{position:relative;height:220px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:88px 0;overscroll-behavior:contain;cursor:grab;border-radius:8px;mask-image:linear-gradient(#0000,#000 38%,#000 62%,#0000)}.wc::-webkit-scrollbar{display:none}
+.wc:focus-visible{outline:3px solid var(--or)}.wc div{height:44px;line-height:44px;scroll-snap-align:center;text-align:center;font-size:18px;white-space:nowrap;color:var(--sub)}.wc .c{color:var(--ink);font-weight:700;font-size:20px}
+.db{display:grid;grid-template-columns:1fr 2fr;gap:8px}#dn{min-height:24px;text-align:center;font-weight:700}
+</style>
+<dialog id="dg" aria-labelledby="dh"><h2 id="dh"></h2><p class="sub">위아래로 밀어서 연락한 때를 맞춰 주세요.</p>
+<div class="wh" id="wh"></div><p id="dn" aria-live="polite"></p><div class="db"><button id="dx">취소</button><button id="dk" class="pri">기록하기</button></div></dialog>
+<div id="toast" role="status" hidden><span></span><button>되돌리기</button></div>
+<script src="config.js"></script>
+<script>{
+const $=i=>document.getElementById(i),DAY=864e5;let R={co:null},FP=[],S={me:null,goal:[570,10,12],cu:[]},undo=null,pick={},open={},sel={},ord=null,tt;
+const d0=(n=0)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return +d};
+const eom=()=>{const d=new Date();return +new Date(d.getFullYear(),d.getMonth()+1,0)},DS=[5,10,15,20,25];
+const mday=n=>{const d=new Date();return +new Date(d.getFullYear(),d.getMonth(),n)},ahead=()=>DS.filter(n=>mday(n)>=d0());
+const lastD=()=>{const d=new Date(),n=DS.filter(n=>mday(n)<d0()).pop();return n?mday(n):+new Date(d.getFullYear(),d.getMonth()-1,25)};
+const cd=t=>{const d=new Date(t);d.setHours(0,0,0,0);return +d},ago=t=>Math.round((d0()-cd(t))/DAY);
+const md=t=>{const d=new Date(t);return d.getMonth()+1+'월 '+d.getDate()+'일'},hm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')},when=t=>(ago(t)?md(t):'오늘')+' '+hm(t);
+const plan=(x,how,due)=>{x.st='plan';x.how=how;x.due=due;x.why='';x.miss=0};
+const due=x=>x.how=='가상'?`${md(x.due)}까지 가상계좌`:`${md(x.due)} 자동이체`;
+const all=()=>S.cu.flatMap(c=>c.ct.map(x=>({...x,c})));
+const logs=(c,x)=>c.log.filter(l=>!l.n||l.n.includes(x.no)),esc=t=>String(t).replace(/[&<>"]/g,m=>'&#'+m.charCodeAt(0)+';');
+const live=c=>c.ct.filter(x=>x.st!='paid'),idle=(c,x)=>ago(Math.max(0,...logs(c,x).map(l=>l.t))||c.born),wt=x=>x.k=='h'&&x.st=='none'&&!x.miss&&(x.day<0||ahead().includes(x.day)),W=c=>!c.log.length&&live(c).every(wt),late=c=>!W(c)&&live(c).some(x=>x.st=='none'&&(x.miss||idle(c,x)>=3)),old=c=>W(c)?0:Math.max(0,...live(c).filter(x=>x.st=='none').map(x=>idle(c,x)));
+const over=()=>S.cu.forEach(c=>c.ct.forEach(x=>{if(x.st=='plan'&&x.due<d0()){x.miss=x.due;x.st='none'}}));
+const dd=x=>x.day<0?'<span class="dy">급여 이체</span>':!x.day?'<span class="dy">직접 납입</span>':`<span class="dy">이체일자 <b${ahead().includes(x.day)?'':' class="red"'}>${x.day}일</b></span>`;
+let CH={};const index=()=>{CH={};S.cu.forEach(c=>c.ct.forEach(x=>x.e.forEach((e,j)=>(CH[e[0]+e[1]]??=[]).push({x,j}))))};
+const keep=(k,n,f)=>Math.floor(R.co[k+n][1]+(CH[k+n]||[]).filter(q=>f(q.x,q.j)).reduce((a,q)=>a+q.x.y,0)/1000+.001);
+const rate=(v,k,n)=>Math.floor(v/R.co[k+n][0]*1000+1e-6)/10;
+const F={su:x=>x.st=='paid',ex:x=>x.st=='paid'||x.st=='plan',mx:()=>true};
+const pre=(k,n)=>n==2?100:R.co[k+(n-1)][2],eff=x=>Math.max(...x.e.map(e=>x.y/1000/R.co[e[0]+e[1]][0]*100));
+const G=[{t:'해당 2~7회',k:'h',a:2,b:7},{t:'유예 2~13회 낙폭',k:'y',a:2,b:13},{t:'유예 14~25회 낙폭',k:'y',a:14,b:25}];
+const sum=(g,f)=>{let s=0;for(let n=g.a;n<=g.b;n++)s+=rate(keep(g.k,n,f),g.k,n)-(g.k=='y'?pre('y',n):0);return Math.round(s*10)/10};
+const lim=i=>i?-S.goal[i]:S.goal[i],sg=v=>v.toFixed(1).replace('-','−');
+const lab=x=>x.e.map(e=>(e[0]=='h'?'해당 ':'유예 ')+e[1]+'회').join(', '),won=w=>Math.round(w).toLocaleString()+'원';
+function say(m,u){$('toast').hidden=false;$('toast').children[0].textContent=m;$('toast').children[1].hidden=!u;undo=u;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,5000)}
+$('toast').children[1].onclick=()=>{const u=undo;$('toast').hidden=true;if(u)push(u,'되돌렸습니다')};
+const ymd=t=>{const d=new Date(t);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const flat=S=>{const m=new Map();S.cu.forEach(c=>{c.ct.forEach(x=>m.set('c'+x.id,{op:'state',id:x.id,st:x.st,due:x.st=='plan'?ymd(x.due):null,how:x.how||null,why:x.why||null}));c.log.forEach(l=>m.set('l'+l.id,{op:'log',id:l.id,cu:c.id,t:l.t,how:l.how,n:l.n||null}))});return m};
+const diff=(a,b)=>{const r=[];b.forEach((v,k)=>{if(JSON.stringify(a.get(k))!=JSON.stringify(v))r.push(v)});a.forEach((v,k)=>{if(!b.has(k))r.push({op:'unlog',id:v.id})});return r};
+function act(m,f){const a=flat(S);f();S.cu.forEach(c=>c.log.forEach(l=>l.id??=crypto.randomUUID()));const b=flat(S);draw();push(diff(a,b),m,diff(b,a))}
+const TK='yuji-token';let token=null,ver=0,busy=0,seq=0;try{token=localStorage.getItem(TK)}catch(e){}
+const rpc=async(fn,a)=>{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);try{const q=await fetch(YUJI.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:YUJI.key,'Content-Type':'application/json'},body:JSON.stringify(a),signal:ac.signal}),t=await q.text(),j=t?JSON.parse(t):null;if(!q.ok)throw Error(j?.message||'server');return j}finally{clearTimeout(tm)}};
+const off=()=>{token=null;ver=0;try{localStorage.removeItem(TK)}catch(e){}S={...S,me:null,cu:[]};R={co:null};$('app').innerHTML='';$('risk').innerHTML='';if($('dg').open)$('dg').close();document.body.dataset.role=''};
+const apply=d=>{if(!d||d.ver==ver&&!d.cu)return;if(!d.cu)return;ver=d.ver;FP=d.fp.map(f=>[f[1],f[2]]);const ix=new Map(d.fp.map((f,i)=>[f[0],i]));if(d.co)R={co:Object.fromEntries(Object.entries(d.co).sort((a,b)=>a[0][0]<b[0][0]?-1:a[0][0]>b[0][0]?1:a[0].slice(1)-b[0].slice(1)))};
+ S.ga=d.ga;S.cu=d.cu.map((c,i)=>({id:c.id,i,fp:ix.get(c.fp),nm:esc(c.nm),born:c.born,log:c.log.map(l=>({id:l.id,t:Math.round(l.t),how:l.how,...(l.n?{n:l.n}:{})})),ct:c.ct.map(x=>({...x,k:x.e.some(e=>e[0]=='y')?'y':'h',w:x.y/12,due:x.due?+new Date(x.due+'T00:00:00'):0,how:x.how||'',why:x.why||'',miss:0}))}));
+ if(d.role=='fp')S.me=0;document.body.dataset.role=d.role;if(d.role=='mgr'&&!document.body.dataset.v)view('mg');draw()};
+const fault=e=>{const m=String(e.message||e);if(m.includes('login_required')){off();$('err').textContent='다시 로그인해 주세요.';return 1}if(!m.match(/not_allowed|bad_request|already_paid/))$('net').hidden=false};
+async function push(ops,m,inv){if(!ops.length){say(m);return}busy++;seq++;try{const d=await rpc('yj_save',{p_token:token,p_ops:ops});if(busy==1)apply(d);$('net').hidden=true;say(m,inv)}catch(e){if(!fault(e)){say(String(e.message).includes('already_paid')?'이미 입금 확인된 계약입니다':'저장되지 않았습니다. 다시 눌러 주세요');ver=0}}finally{busy--;if(!ver)setTimeout(pull,300)}}
+async function pull(force){if(!token||busy||(!force&&document.hidden)||$('dg').open||document.activeElement?.closest?.('.et'))return;const q=seq;try{const d=await rpc('yj_load',{p_token:token,p_ver:ver});$('net').hidden=true;if(q==seq&&!busy)apply(d)}catch(e){fault(e)}}
+
+const HOW=['통화함','부재중','문자 보냄'];
+const WHY=['잔액 부족','해지 고민','연락 안 됨','납입 중지 희망'];
+const picked=c=>{const L=live(c);return L.length==1?L:L.filter(x=>sel[c.i]?.includes(x.no))};
+const stat=(c,x)=>{const g=logs(c,x),t=g.length?Math.max(...g.map(l=>l.t)):0;return (x.st=='plan'?`<b class="grn">${due(x)}</b>`:x.st=='hard'?`<b class="red">어려움, ${esc(x.why)}</b>`:x.miss?`<b class="red">${md(x.miss)} 입금 안 됨</b>`:wt(x)&&!t?'<b>이체일 대기</b>':'<b class="org">미확인</b>')+`<span class="sub nw">${t?`연락 ${g.length}회, ${when(t)}`:'연락 없음'}</span>`};
+function card(c){const L=live(c),i=c.i,lt=late(c),q=pick[i],P=picked(c),one=L.length==1,no=P.length?'':'aria-disabled="true"',cnt=s=>L.filter(x=>x.st==s).length;
+ const tag=lt&&old(c)>=3?`<span class="tag red">${old(c)}일째 미터치</span>`:cnt('none')?`<span class="tag org">미확인 ${cnt('none')}건</span>`:cnt('hard')?`<span class="tag red">어려움 ${cnt('hard')}건</span>`:'<span class="tag grn">모두 입금 예정</span>';
+ return `<div class="card ${lt?'late':cnt('plan')==L.length?'ok':''}"><div class="nm"><b>${c.nm}</b>${tag}</div>
+ <div style="margin-top:4px">${L.map(x=>`<label class="cr ${one?'one':''} ${!one&&P.includes(x)?'sel':''}">${one?'':`<input type="checkbox" data-i="${i}" data-n="${x.no}" ${P.includes(x)?'checked':''}>`}<span><span class="k"><b>${lab(x)}</b><b class="nw">월 ${won(x.w)}</b></span><span class="k2"><span class="sub nw">증번 ***${x.no}</span> ${dd(x)}${x.va?' <span class="dy org">가상계좌 신청됨</span>':''}</span><span class="k2">${stat(c,x)}</span></span></label>`).join('')}</div>
+ ${c.log.length?`<details data-o="g${i}" ${open['g'+i]?'open':''}><summary>연락 ${c.log.length}회 기록</summary>${c.log.map((l,j)=>({...l,j})).sort((a,b)=>b.t-a.t).map(l=>{const z=c.ct.filter(x=>!l.n||l.n.includes(x.no));return `<div class="lr"><span>${when(l.t)}<br><span class="sub">${one?'':z.length==c.ct.length?'전체 계약':z.map(lab).join(', ')}</span></span><b>${l.how}</b><button data-a="del" data-i="${i}" data-j="${l.j}">지우기</button></div>`}).join('')}</details>`:''}
+ <div class="act ${!one&&P.length?'on':''}">${one?'':`<div class="sl"><b class="${P.length?'':'org'}">${P.length?`고른 계약 ${P.length}건에 기록`:'기록할 계약을 고르세요'}</b><button data-a="all" data-i="${i}">${P.length==L.length?'선택 해제':'전체 선택'}</button></div>`}
+ <div class="b3">${HOW.map(h=>{const T=(P.length?P:L).flatMap(x=>logs(c,x)).filter(z=>z.how==h).map(z=>z.t),t=T.length?Math.max(...T):0;return `<button ${no} data-a="log" data-i="${i}" data-v="${h}" class="${t&&!ago(t)?'on-l':''}">${h}<small>${t?when(t).replace('월 ','/').replace('일 ',' '):'기록 없음'}</small></button>`}).join('')}</div>
+ <div class="b2"><button ${no} data-a="q" data-i="${i}" data-v="plan" aria-expanded="${q=='plan'}" class="${P.length&&P.every(x=>x.st=='plan')||q=='plan'?'on-p':''}">입금 예정</button><button ${no} data-a="q" data-i="${i}" data-v="hard" aria-expanded="${q=='hard'||q=='etc'}" class="${P.length&&P.every(x=>x.st=='hard')||q=='hard'||q=='etc'?'on-h':''}">어려움</button></div>
+ ${P.length&&q=='plan'?`<div class="ch">${ahead().map(n=>`<button data-a="plan" data-i="${i}" data-v="${n}">${n}일 자동이체</button>`).join('')}<button data-a="plan" data-i="${i}" data-v="0">가상계좌로 말일까지</button></div>`:''}
+ ${P.length&&(q=='hard'||q=='etc')?`<div class="ch">${WHY.map(o=>`<button data-a="hard" data-i="${i}" data-v="${o}">${o}</button>`).join('')}<button data-a="etc" data-i="${i}" class="${q=='etc'?'on-h':''}">기타 (직접 입력)</button></div>`:''}
+ ${P.length&&q=='etc'?`<form class="et" data-i="${i}"><label for="et${i}">사유를 짧게 적어 주세요. 고객 이름과 전화번호는 적지 마세요.</label><input id="et${i}" maxlength="40" autocomplete="off" placeholder="예: 다음 달에 두 달 치 납입 희망"><button class="pri">사유 저장</button></form>`:''}
+ ${P.length&&q&&P.some(x=>x.st!='none')?`<div class="ch"><button data-a="clr" data-i="${i}">미확인으로 되돌리기</button></div>`:''}</div></div>`}
+function drawFp(){const on=S.me!=null;$('login').hidden=on;$('app').hidden=!on;if(!on){const u=FP.map((f,i)=>[i,f,S.cu.filter(c=>c.fp==i&&!W(c)&&live(c).some(x=>x.st=='none')).length]).sort((a,b)=>b[2]-a[2]);$('fl').innerHTML=u.map(([i,f,n])=>`<button data-f="${i}"><span>${f[0]}</span><span class="${n?'org':'sub'}">${n}</span></button>`).join('');return}
+ const f=FP[S.me],mine=S.cu.filter(c=>c.fp==S.me&&live(c).length),wait=W;
+ const todo=mine.filter(c=>!wait(c)).sort((a,b)=>late(b)-late(a)||live(b).some(x=>x.st=='none')-live(a).some(x=>x.st=='none')||live(b).reduce((s,x)=>s+x.w,0)-live(a).reduce((s,x)=>s+x.w,0));if(!ord||todo.some(c=>!ord.includes(c.i)))ord=todo.map(c=>c.i);todo.sort((a,b)=>ord.indexOf(a.i)-ord.indexOf(b.i));const w=mine.filter(wait),paid=S.cu.filter(c=>c.fp==S.me).flatMap(c=>c.ct).filter(x=>x.st=='paid').length;
+ $('app').innerHTML=`<div class="top"><div><h2>${f[0]} FP</h2><p class="sub">챙길 고객부터 위에 있습니다</p></div>${R.co?'<button data-a="out">다른 FP</button>':''}</div>
+ <div class="cnt"><div>미확인<b class="org">${todo.filter(c=>live(c).some(x=>x.st=='none')).length}</b></div><div>입금 예정<b class="grn">${todo.filter(c=>live(c).some(x=>x.st=='plan')).length}</b></div><div>어려움<b class="red">${todo.filter(c=>live(c).some(x=>x.st=='hard')).length}</b></div></div>
+ ${todo.map(card).join('')||'<p>챙길 고객이 없습니다. 모두 확인했습니다.</p>'}
+ ${w.length?`<details data-o="w" ${open.w?'open':''}><summary>이번 달 이체일을 기다리는 고객 ${w.length}명</summary>${w.map(card).join('')}</details>`:''}
+ ${paid?`<p class="grn" style="margin-top:12px"><b>입금 확인된 계약 ${paid}건</b></p>`:''}`}
+function drawMg(){
+ $('stamp').textContent=`입금 자료 ${when(S.ga)} 기준, FP 기록은 몇 초 안에 반영`;
+ $('gs').innerHTML=G.map((g,i)=>{const v={su:sum(g,F.su),ex:sum(g,F.ex),mx:sum(g,F.mx)},L=lim(i),lo=i?-75:390,hi=i?10:600,p=x=>Math.max(0,Math.min(100,(x-lo)/(hi-lo)*100)),ok=v.ex>=L;
+ return `<div class="g"><div class="t"><h3>${g.t}</h3><span class="tag ${ok?'grn':'red'}">${i?`기준 ${sg(L)}`:`목표 ${L}`}${ok?' 충족':`까지 ${(L-v.ex).toFixed(1)} 부족`}</span></div><div class="big">${sg(v.ex)}</div>
+ <div class="bar"><i class="mx" style="width:${p(v.mx)}%"></i><i class="ex" style="width:${p(v.ex)}%"></i><i class="su" style="width:${p(v.su)}%"></i><u style="left:${p(L)}%"></u></div>
+ <div class="lg"><span>입금 확정 <b>${sg(v.su)}</b></span><span>예정 포함 <b>${sg(v.ex)}</b></span><span>전부 들어오면 <b>${sg(v.mx)}</b></span></div></div>`}).join('');
+ S.goal.forEach((v,i)=>{if(document.activeElement!=$('g'+i))$('g'+i).value=v});
+ const ok=G.map((g,i)=>sum(g,x=>x.st!='hard')),rk=all().filter(x=>(x.st=='none'&&!(wt(x)&&!logs(x.c,x).length))||x.st=='hard').map(x=>{let out=false;if(x.st!='hard')x.e.forEach(([k,n])=>{const i=G.findIndex(g=>g.k==k&&n>=g.a&&n<=g.b);if(i<0)return;const v=keep(k,n,z=>z.st!='hard'),d=rate(v,k,n)-rate(v-x.y/1000,k,n);if(ok[i]>=lim(i)&&ok[i]-d<lim(i)-1e-9)out=true});return{x,out,p:eff(x)}}).sort((a,b)=>b.out-a.out||b.p-a.p);
+ const rr=({x,out,p})=>`<div class="r"><span class="p">−${p.toFixed(1)}</span><span><b>${x.c.nm}</b> <span class="sub">${FP[x.c.fp][0]} FP</span><br><span class="sub">${lab(x)}<br><span class="nw">월 ${won(x.w)}</span>, 연락 ${logs(x.c,x).length}회<br>${dd(x)}</span></span><span class="e"><b class="tag ${x.st=='hard'?'red':'org'}">${x.st=='hard'?esc(x.why):x.miss?md(x.miss)+' 입금 안 됨':!W(x.c)&&idle(x.c,x)>=3?idle(x.c,x)+'일째 미터치':'미확인'}</b>${x.va?'<br><span class="tag org">가상계좌 신청됨</span>':''}${out?'<br><span class="tag red">빠지면 기준 미달</span>':''}</span></div>`;
+ $('risk').innerHTML=rk.slice(0,12).map(rr).join('')+(rk.length>12?`<details ${$('risk').querySelector('details')?.open?'open':''}><summary>나머지 ${rk.length-12}건</summary>${rk.slice(12).map(rr).join('')}</details>`:'')||'<p style="padding:12px 0">남은 위험 계약이 없습니다.</p>';
+ const sc={};all().filter(x=>x.st=='plan').sort((a,b)=>a.due-b.due).forEach(x=>{const z=sc[due(x)]??=[0,0];z[0]++;z[1]+=x.w});
+ $('sc').innerHTML=Object.entries(sc).map(([k,z])=>`<tr><td><b>${k}</b></td><td>${z[0]}건</td><td>${won(z[1])}</td></tr>`).join('')||'<tr><td colspan="3">입금 예정으로 표시한 계약이 없습니다.</td></tr>';
+ const row=FP.map((f,i)=>{const c=S.cu.filter(c=>c.fp==i&&live(c).length&&!W(c));return[`<button data-f="${i}">${f[0]}</button>`,c.length,c.filter(c=>live(c).some(x=>x.st=='none')).length,c.filter(c=>late(c)&&old(c)>=3).length,c.filter(c=>live(c).some(x=>x.st=='hard')).length,f[0]]}).filter(r=>r[1]).sort((a,b)=>b[3]-a[3]||b[2]-a[2]);
+ $('ft').innerHTML=row.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="${r[3]?'red':''}"><b>${r[3]}</b></td><td>${r[4]}</td></tr>`).join('');
+ const l=row.filter(r=>r[3]),z=l.length?l.map(r=>[r[5],r[3]]):FP.map((f,i)=>[f[0],S.cu.filter(c=>c.fp==i&&live(c).some(x=>x.k=='y'&&x.st=='none')).length]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]);
+ $('msg').textContent=z.length?`유지 관리 안내드립니다.\n${l.length?'3일 이상 연락 기록이 없는 고객이 있습니다.':'유예 계약 중 아직 확인되지 않은 고객이 있습니다.'}\n\n${z.map(r=>`${r[0]} FP ${r[1]}명`).join('\n')}\n\n오늘 중으로 연락 후 기록 부탁드립니다.`:'확인할 고객이 모두 정리되었습니다.\n챙겨주셔서 감사합니다.';
+ const col=Object.keys(R.co).map(k=>[k[0],+k.slice(1)]);
+ $('xl').innerHTML=`<table><tr><th>회차</th>${col.map(c=>`<th>${c[0]=='h'?'해당':'유예'} ${c[1]}회</th>`).join('')}</tr><tr><td>유지고</td>${col.map(c=>`<td>${keep(...c,F.ex).toLocaleString()}</td>`).join('')}</tr><tr><td>유지율</td>${col.map(c=>`<td>${rate(keep(...c,F.ex),...c).toFixed(1)}</td>`).join('')}</tr></table>`;
+ $('cx').dataset.t=col.map(c=>keep(...c,F.ex)).join('\t')}
+function draw(){over();index();drawFp();if(R.co){const s=$('xl').scrollLeft;drawMg();$('xl').scrollLeft=s}}
+// 시각 고르기
+const IT=44,WK='일월화수목금토';let cur=null,opts=[];
+const cols=()=>[...$('wh').children],idx=w=>Math.max(0,Math.min(w.children.length-1,Math.round(w.scrollTop/IT)));
+const go=(w,i,sm)=>w.scrollTo({top:i*IT,behavior:sm&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'});
+const chosen=()=>{const [d,p,h,m]=cols().map((w,k)=>opts[k][idx(w)][0]);return d+((h%12)+p*12)*36e5+m*6e4};
+const mark=()=>{cols().forEach((w,k)=>{const n=idx(w);[...w.children].forEach((e,i)=>e.classList.toggle('c',i==n));w.setAttribute('aria-valuenow',n);w.setAttribute('aria-valuetext',opts[k][n][1])});const t=chosen(),f=t>Date.now();$('dn').textContent=f?'아직 오지 않은 시각입니다':`${when(t)}`;$('dn').className=f?'red':'';$('dk').disabled=f;$('dk').style.opacity=f?.45:1};
+function ask(c,v){cur={c,v,n:picked(c).map(x=>x.no)};const n=new Date(),r=[];for(let i=30;i>=0;i--){const t=d0(-i),d=new Date(t);r.push([t,i==0?'오늘':i==1?'어제':`${d.getMonth()+1}월 ${d.getDate()}일 ${WK[d.getDay()]}`])}
+ opts=[r,[[0,'오전'],[1,'오후']],Array.from({length:12},(_,i)=>[i+1,i+1+'시']),Array.from({length:12},(_,i)=>[i*5,String(i*5).padStart(2,'0')+'분'])];
+ $('dh').textContent=`${c.nm} 고객 ${v}${live(c).length>1?`, ${cur.n.length}건`:''}`;
+ $('wh').innerHTML=opts.map((o,k)=>`<div class="wc" tabindex="0" role="spinbutton" aria-valuemin="0" aria-valuemax="${o.length-1}" aria-label="${['날짜','오전 오후','시','분'][k]}">${o.map(x=>`<div>${x[1]}</div>`).join('')}</div>`).join('');
+ const b=$('fp').getBoundingClientRect(),D=$('dg');if(innerWidth>=1000)Object.assign(D.style,{left:b.left+10+'px',right:'auto',margin:'0',top:'auto',bottom:Math.max(0,innerHeight-b.bottom+10)+'px',width:b.width-20+'px',position:'fixed'});else D.removeAttribute('style');
+ D.showModal();const h=n.getHours();[30,h>=12?1:0,(h+11)%12,Math.floor(n.getMinutes()/5)].forEach((i,k)=>go(cols()[k],i));mark();$('dk').focus({preventScroll:true});
+ cols().forEach(w=>{let y=null,s0=0,mv=0;w.onscroll=mark;
+  w.onkeydown=e=>{const q={ArrowDown:1,ArrowUp:-1}[e.key];if(q){e.preventDefault();go(w,idx(w)+q)}};
+  w.onpointerdown=e=>{if(e.pointerType!='mouse')return;y=e.clientY;s0=w.scrollTop;mv=0;w.setPointerCapture(e.pointerId);w.style.scrollSnapType='none'};
+  w.onpointermove=e=>{if(y==null)return;mv=Math.max(mv,Math.abs(e.clientY-y));w.scrollTop=s0+y-e.clientY};
+  w.onpointerup=w.onpointercancel=()=>{if(y==null)return;y=null;if(mv>4)go(w,idx(w));w.style.scrollSnapType=''};
+  w.onclick=e=>{if(mv>4){mv=0;return}const p=Math.floor((e.clientY-w.getBoundingClientRect().top-88)/IT);go(w,idx(w)+p,1)}})}
+$('dx').onclick=()=>$('dg').close();$('dg').onclick=e=>{if(e.target==$('dg')){const b=$('dg').getBoundingClientRect();if(e.clientY<b.top||e.clientX<b.left||e.clientX>b.right||e.clientY>b.bottom)$('dg').close()}};
+$('dk').onclick=()=>{const t=chosen(),{c,v,n}=cur;if(t>Date.now())return;$('dg').close();const o=c.log.find(l=>l.how==v&&Math.floor(l.t/6e4)==Math.floor(t/6e4));if(o&&(!o.n||n.every(z=>o.n.includes(z)))){say('같은 시각의 기록이 이미 있습니다');return}act(`${v}, ${when(t)} 기록`,()=>{if(o)o.n=[...new Set([...o.n,...n])];else S.cu[c.i].log.push({t,how:v,n})})};
+$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.a)return;const a=b.dataset.a,c=S.cu[b.dataset.i],v=b.dataset.v;
+ if(a=='out'){S.me=null;draw();$('fp').scrollTop=0;return}
+ if(a=='all'){sel[c.i]=picked(c).length==live(c).length?[]:live(c).map(x=>x.no);drawFp();return}
+ if(b.getAttribute('aria-disabled')){say('기록할 계약을 먼저 고르세요');return}
+ const P=c?picked(c):[],N=P.length>1?` ${P.length}건`:'',fin=()=>{pick[c.i]='';sel[c.i]=[]};
+ if(a=='q'){pick[c.i]=pick[c.i]==v||(v=='hard'&&pick[c.i]=='etc')?'':v;drawFp();return}
+ if(a=='etc'){pick[c.i]=pick[c.i]=='etc'?'hard':'etc';drawFp();$('et'+c.i)?.focus();return}
+ if(a=='log')ask(c,v);
+ if(a=='del')act('연락 기록을 지웠습니다',()=>c.log.splice(b.dataset.j,1));
+ if(a=='plan'){const n=+v,z=n?`${n}일 자동이체`:'가상계좌로 말일까지';act(`${c.nm} 고객${N} ${z}`,()=>{P.forEach(x=>plan(x,n?'이체':'가상',n?mday(n):eom()));fin()})}
+ if(a=='hard')act(`${c.nm} 고객${N} 어려움, ${v}`,()=>{P.forEach(x=>{x.st='hard';x.why=v});fin()});
+ if(a=='clr')act(`${c.nm} 고객${N} 미확인으로 되돌림`,()=>{P.forEach(x=>{x.st='none';x.why='';x.due=0});fin()})});
+$('app').addEventListener('change',e=>{const t=e.target;if(t.type!='checkbox')return;const i=t.dataset.i,n=t.dataset.n,a=sel[i]||[];sel[i]=t.checked?[...a,n]:a.filter(z=>z!=n);drawFp();$('app').querySelector(`[data-i="${i}"][data-n="${n}"]`)?.focus({preventScroll:true})});
+$('app').addEventListener('submit',e=>{e.preventDefault();const f=e.target,c=S.cu[f.dataset.i],v=f.querySelector('input').value.trim(),P=picked(c);if(!v){say('사유를 적어 주세요');return}if(/\d[\d\s-]{6,}\d/.test(v)){say('전화번호나 증번으로 보이는 숫자는 빼 주세요');return}act(`${c.nm} 고객 어려움, ${v}`,()=>{P.forEach(x=>{x.st='hard';x.why=v});pick[c.i]='';sel[c.i]=[]})});
+$('app').addEventListener('toggle',e=>{const o=e.target.dataset?.o;if(o)open[o]=e.target.open},true);
+const enter=i=>{S.me=i;ord=null;pick={};open={};sel={};draw();$('fp').scrollTop=0;if(innerWidth<1000)view('fp')};
+$('fl').onclick=$('ft').onclick=e=>{const b=e.target.closest('[data-f]');if(b)enter(+b.dataset.f)};
+const view=v=>{document.body.dataset.v=v;$('tfp').setAttribute('aria-pressed',v!='mg');$('tmg').setAttribute('aria-pressed',v=='mg');scrollTo(0,0)};
+$('tfp').onclick=()=>view('fp');$('tmg').onclick=()=>view('mg');
+[0,1,2].forEach(i=>$('g'+i).oninput=e=>{const v=parseFloat(e.target.value);if(v>=0){S.goal[i]=v;drawMg()}});
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);say(m)}catch(e){say('복사가 막혀 있습니다. 직접 선택해 복사해 주세요')}};
+$('cm').onclick=()=>copy($('msg').textContent,'안내 문구를 복사했습니다');$('cx').onclick=()=>copy($('cx').dataset.t,'유지고를 복사했습니다');
+const test=async(w,m)=>{busy++;seq++;try{apply(await rpc('yj_test',{p_token:token,p_what:w}));say(m)}catch(e){if(!fault(e))say('처리하지 못했습니다')}finally{busy--}};
+$('ga').onclick=()=>test('ga','입금 예정 계약을 입금 확인으로 바꿨습니다');
+let sure=0;$('rs').onclick=()=>{if(Date.now()-sure>4000){sure=Date.now();say('한 번 더 누르면 모든 시험 기록이 지워집니다');return}sure=0;pick={};open={};sel={};ord=null;test('reset','가상 자료를 처음으로 되돌렸습니다')};
+$('out').onclick=()=>{const t=token;off();$('err').textContent='';rpc('yj_logout',{p_token:t}).catch(()=>{})};
+$('lf').onsubmit=async e=>{e.preventDefault();const v=$('pw').value.replace(/\D/g,'');if(!v)return;$('lb').disabled=true;$('err').textContent='';try{const d=await rpc('yj_login',{p_code:v});if(d.error)$('err').textContent=d.error=='wait'?'여러 번 틀려 잠시 막혔습니다. 10분 뒤 다시 해주세요.':'비밀번호가 맞지 않습니다. 다시 넣어주세요.';else{token=d.token;try{localStorage.setItem(TK,token)}catch(e){}$('pw').value='';delete document.body.dataset.v;apply(await rpc('yj_load',{p_token:token}))}}catch(x){$('err').textContent='연결되지 않았습니다. 인터넷을 확인해 주세요.'}$('lb').disabled=false};
+if(!YUJI.url){$('err').textContent='아직 저장소가 연결되지 않았습니다.';$('lb').disabled=true}else{pull(1);setInterval(pull,5000);document.addEventListener('visibilitychange',()=>pull());addEventListener('online',()=>pull())}
+}</script></body></html>
