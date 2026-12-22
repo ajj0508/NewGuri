@@ -30,13 +30,13 @@ main{padding:20px max(4vw,16px) 56px;max-width:1320px;margin:auto}
 <style>
 body[data-role=""] main,body[data-role=""] .tabs,body[data-role=fp] .tabs,body[data-role=fp] #mg{display:none!important}body:not([data-role=""]) #gate{display:none}
 body[data-role=fp] #fp{display:block!important;margin:auto;width:100%;max-width:440px}body[data-role=fp] main{display:block}
-#gate{max-width:420px;margin:auto;padding:32px 16px}#gate form{display:grid;gap:12px;margin:18px 0}
+#gate{max-width:420px;margin:auto;padding:32px 16px}#nm{height:52px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-size:18px;padding:0 14px;width:100%}#cd td{vertical-align:middle}#cd input{width:104px;height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);text-align:center;font-size:16px;letter-spacing:.1em}#cd button{padding:6px 12px;margin-left:6px}#cd td:last-child{white-space:nowrap}#gate form{display:grid;gap:12px;margin:18px 0}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px}#out{background:none;border-color:#fff;color:#fff;flex:none}body[data-role=""] #out{display:none}
 #net{background:var(--redb);color:var(--red);font-weight:700;padding:10px 16px;text-align:center}
 </style>
 <div id="net" role="status" hidden>인터넷 연결이 끊겼습니다. 다시 연결되면 최신 기록을 불러옵니다.</div>
-<section id="gate"><h2>내 유지 관리</h2><p class="sub">비밀번호는 처음 한 번만 넣으면 됩니다.<br>다음부터 이 휴대폰에서는 바로 열립니다.</p>
-<form id="lf"><label for="pw"><b>개인 비밀번호</b></label><input id="pw" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password"><div id="err" role="alert"></div><button class="pri" id="lb">들어가기</button></form></section>
+<section id="gate"><h2>내 유지 관리</h2><p class="sub">이름과 비밀번호는 처음 한 번만 넣으면 됩니다.<br>다음부터 이 휴대폰에서는 바로 열립니다.</p>
+<form id="lf"><label for="nm"><b>이름</b></label><input id="nm" autocomplete="username" maxlength="20"><label for="pw"><b>비밀번호 (숫자 6자리)</b></label><input id="pw" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password"><div id="err" role="alert"></div><button class="pri" id="lb">들어가기</button></form></section>
 <div class="tabs"><button id="tfp" aria-pressed="true">FP 휴대폰</button><button id="tmg" aria-pressed="false">지점장 화면</button></div>
 <main>
 <style>
@@ -95,6 +95,7 @@ table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:ta
 <section><h2>FP별 진행</h2><table><thead><tr><th>FP</th><th>고객</th><th>미확인</th><th>3일 이상<br>미터치</th><th>어려움</th></tr></thead><tbody id="ft"></tbody></table></section>
 <section><h2>톡방 안내 문구</h2><div class="msg" id="msg"></div><button id="cm">문구 복사</button></section>
 <section><h2>보고 엑셀에 들어갈 유지고</h2><p class="sub">FP가 입금 예정으로 표시한 계약까지 더한 값입니다. 단위는 천원입니다.</p><div class="scroll" id="xl"></div><p style="margin-top:12px"><button id="cx">노란 칸 값 복사</button></p></section>
+<section><h2>FP 비밀번호 등록</h2><p class="sub">FP에게 받은 숫자 6자리를 넣고 저장하세요. 저장한 번호는 다시 볼 수 없고, 새로 저장하면 그 FP는 다시 로그인해야 합니다.</p><details id="cdd"><summary>FP 목록</summary><table><thead><tr><th>FP</th><th>상태</th><th>새 번호</th></tr></thead><tbody id="cd"></tbody></table></details></section>
 <p style="margin-top:36px"><button id="rs">가상 자료 처음으로</button></p>
 </div></main>
 <style>
@@ -141,7 +142,7 @@ const diff=(a,b)=>{const r=[];b.forEach((v,k)=>{if(JSON.stringify(a.get(k))!=JSO
 function act(m,f){const a=flat(S);f();S.cu.forEach(c=>c.log.forEach(l=>l.id??=crypto.randomUUID()));const b=flat(S);draw();push(diff(a,b),m,diff(b,a))}
 const TK='yuji-token';let token=null,ver=0,busy=0,seq=0;try{token=localStorage.getItem(TK)}catch(e){}
 const rpc=async(fn,a)=>{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);try{const q=await fetch(YUJI.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:YUJI.key,'Content-Type':'application/json'},body:JSON.stringify(a),signal:ac.signal}),t=await q.text(),j=t?JSON.parse(t):null;if(!q.ok)throw Error(j?.message||'server');return j}finally{clearTimeout(tm)}};
-const off=()=>{token=null;ver=0;try{localStorage.removeItem(TK)}catch(e){}S={...S,me:null,cu:[]};R={co:null};$('app').innerHTML='';$('risk').innerHTML='';if($('dg').open)$('dg').close();document.body.dataset.role=''};
+const off=()=>{token=null;ver=0;try{localStorage.removeItem(TK)}catch(e){}S={...S,me:null,cu:[]};R={co:null};$('app').innerHTML='';$('risk').innerHTML='';$('cd').innerHTML='';$('cdd').open=false;if($('dg').open)$('dg').close();document.body.dataset.role=''};
 const apply=d=>{if(!d||d.ver==ver&&!d.cu)return;if(!d.cu)return;ver=d.ver;FP=d.fp.map(f=>[f[1],f[2]]);const ix=new Map(d.fp.map((f,i)=>[f[0],i]));if(d.co)R={co:Object.fromEntries(Object.entries(d.co).sort((a,b)=>a[0][0]<b[0][0]?-1:a[0][0]>b[0][0]?1:a[0].slice(1)-b[0].slice(1)))};
  S.ga=d.ga;S.cu=d.cu.map((c,i)=>({id:c.id,i,fp:ix.get(c.fp),nm:esc(c.nm),born:c.born,log:c.log.map(l=>({id:l.id,t:Math.round(l.t),how:l.how,...(l.n?{n:l.n}:{})})),ct:c.ct.map(x=>({...x,k:x.e.some(e=>e[0]=='y')?'y':'h',w:x.y/12,due:x.due?+new Date(x.due+'T00:00:00'):0,how:x.how||'',why:x.why||'',miss:0}))}));
  if(d.role=='fp')S.me=0;document.body.dataset.role=d.role;if(d.role=='mgr'&&!document.body.dataset.v)view('mg');draw()};
@@ -238,7 +239,11 @@ $('cm').onclick=()=>copy($('msg').textContent,'안내 문구를 복사했습니�
 const test=async(w,m)=>{busy++;seq++;try{apply(await rpc('yj_test',{p_token:token,p_what:w}));say(m)}catch(e){if(!fault(e))say('처리하지 못했습니다')}finally{busy--}};
 $('ga').onclick=()=>test('ga','입금 예정 계약을 입금 확인으로 바꿨습니다');
 let sure=0;$('rs').onclick=()=>{if(Date.now()-sure>4000){sure=Date.now();say('한 번 더 누르면 모든 시험 기록이 지워집니다');return}sure=0;pick={};open={};sel={};ord=null;test('reset','가상 자료를 처음으로 되돌렸습니다')};
+const codes=async()=>{try{const a=await rpc('yj_codes',{p_token:token});$('cd').innerHTML=a.map(f=>`<tr data-id="${f[0]}"><td><b>${esc(f[1])}</b></td><td class="${f[2]?'grn':'sub'}">${f[2]?md(f[2])+' 등록':'임시 번호'}</td><td><input inputmode="numeric" maxlength="6" autocomplete="off" aria-label="${esc(f[1])} 새 번호"><button>저장</button></td></tr>`).join('')}catch(e){fault(e);$('cd').innerHTML='<tr><td colspan="3">목록을 불러오지 못했습니다. 접었다가 다시 펼쳐 주세요.</td></tr>'}};
+$('cdd').ontoggle=()=>{if($('cdd').open)codes();else $('cd').innerHTML=''};
+const setc=async t=>{const i=t.querySelector('input'),n=t.querySelector('b').textContent;try{const d=await rpc('yj_setcode',{p_token:token,p_fp:+t.dataset.id,p_code:i.value.trim()});if(d.error){say(d.error=='six'?'숫자 6자리로 넣어 주세요':'너무 쉬운 번호입니다. 다른 번호로 받아 주세요');i.focus();return}i.value='';const c=t.children[1];c.textContent='오늘 등록';c.className='grn';say(`${n} FP 번호를 저장했습니다`);t.nextElementSibling?.querySelector('input').focus()}catch(e){if(!fault(e))say('저장되지 않았습니다. 다시 눌러 주세요')}};
+$('cd').onclick=e=>{if(e.target.tagName=='BUTTON')setc(e.target.closest('tr'))};$('cd').onkeydown=e=>{if(e.key=='Enter'&&e.target.tagName=='INPUT')setc(e.target.closest('tr'))};
 $('out').onclick=()=>{const t=token;off();$('err').textContent='';rpc('yj_logout',{p_token:t}).catch(()=>{})};
-$('lf').onsubmit=async e=>{e.preventDefault();const v=$('pw').value.replace(/\D/g,'');if(!v)return;$('lb').disabled=true;$('err').textContent='';try{const d=await rpc('yj_login',{p_code:v});if(d.error)$('err').textContent=d.error=='wait'?'여러 번 틀려 잠시 막혔습니다. 10분 뒤 다시 해주세요.':'비밀번호가 맞지 않습니다. 다시 넣어주세요.';else{token=d.token;try{localStorage.setItem(TK,token)}catch(e){}$('pw').value='';delete document.body.dataset.v;apply(await rpc('yj_load',{p_token:token}))}}catch(x){$('err').textContent='연결되지 않았습니다. 인터넷을 확인해 주세요.'}$('lb').disabled=false};
+$('lf').onsubmit=async e=>{e.preventDefault();const v=$('pw').value.replace(/\D/g,'');const w=$('nm').value.trim();if(!w||!v){$('err').textContent='이름과 비밀번호를 모두 넣어주세요.';return}$('lb').disabled=true;$('err').textContent='';try{const d=await rpc('yj_login',{p_name:w,p_code:v});if(d.error)$('err').textContent=d.error=='wait'?'여러 번 틀려 잠시 막혔습니다. 10분 뒤 다시 해주세요.':'이름이나 비밀번호가 맞지 않습니다. 다시 넣어주세요.';else{token=d.token;try{localStorage.setItem(TK,token)}catch(e){}$('pw').value='';delete document.body.dataset.v;apply(await rpc('yj_load',{p_token:token}))}}catch(x){$('err').textContent='연결되지 않았습니다. 인터넷을 확인해 주세요.'}$('lb').disabled=false};
 if(!YUJI.url){$('err').textContent='아직 저장소가 연결되지 않았습니다.';$('lb').disabled=true}else{pull(1);setInterval(pull,5000);document.addEventListener('visibilitychange',()=>pull());addEventListener('online',()=>pull())}
 }</script></body></html>
